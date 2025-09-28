@@ -1,0 +1,39 @@
+---
+import Picture from "./Picture.astro";
+import "../../styles/global.css";
+import SocialNetworkCard from "./SocialNetworkCard.astro";
+---
+
+<section class="py-4">
+  <div class="flex justify-center items-center">
+    <div class="flex flex-col p-10">
+      <h1 class="mb-2 text-orange-400 text-5xl font-bold">
+        Bonjour,
+        <br />
+        Je suis <span class="text-orange-500">Sébastien Ots</span>
+        <br />
+        Développeur Web
+      </h1>
+      <p class="my-2">
+        Je suis prêt à transformer vos idées en applications
+        <span class="text-orange-400">performantes</span> et <span
+          class="text-orange-400">intuitives</span
+        >.
+      </p>
+    </div>
+    <Picture />
+  </div>
+
+  <div class="flex justify-around py-4">
+    <SocialNetworkCard
+      label="Profil Linkedin"
+      icon="fa-brands fa-linkedin contact-icon"
+      url="https://www.linkedin.com/in/s%C3%A9bastien-ots-651106197"
+    />
+    <SocialNetworkCard
+      label="Profil Github"
+      icon="fa-brands fa-github contact-icon"
+      url="https://github.com/Ots-S"
+    />
+  </div>
+</section>

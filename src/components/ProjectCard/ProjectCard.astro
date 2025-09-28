@@ -1,0 +1,36 @@
+---
+const { name, image, image2, image3, category, technos, description, url } =
+  Astro.props;
+---
+
+<div
+  class="flex
+flex-col
+items-centerTheme
+justify-center
+section
+rounded-l
+shadow
+hover:shadow-lg
+transition
+transform
+hover:scale-102
+overflow-hidden
+py-4"
+>
+  <div class="flex flex-row self-center">
+    <img
+      src={image}
+      alt={name}
+      loading="lazy"
+      class="h-48 object-contain w-100"
+    />
+  </div>
+  <div class="text-center flex flex-col items-center justify-center p-4">
+    <h3 class="text-lg font-bold text-orange-600">{name}</h3>
+    <p class="text-sm text-gray-500">{category}</p>
+    <p class="text-sm text-gray-500">{technos}</p>
+    <p>{description}</p>
+    <a href={url}>{url}</a>
+  </div>
+</div>

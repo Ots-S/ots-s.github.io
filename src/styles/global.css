@@ -1,0 +1,37 @@
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+@import "tailwindcss";
+@import "./variables.css";
+
+html {
+  background-color: var(--background-primary);
+  color: var(--text-color);
+  scroll-behavior: smooth;
+}
+
+* {
+  border-color: var(--border-color);
+  color: var(--text-color);
+}
+
+nav {
+  background-color: var(--background-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section {
+  background-color: var(--background-secondary);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  font-family: inherit;
+
+  &:hover {
+    background-color: var(--button-hover);
+  }
+
+  &:active {
+    background-color: var(--button-active);
+  }
+}

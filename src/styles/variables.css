@@ -1,0 +1,21 @@
+:root {
+  --background-primary: #FBFDFF;
+  --background-secondary: #F4FAFF;
+  --text-color: #113264;
+  --link-color: #ff6600;
+  --border-color: #5EB1EF;
+  --button-background: #D5EFFF;
+  --button-hover: #E6F4FE;
+  --button-active: #C2E5FF;
+}
+
+html.dark {
+  --background-primary: #0D1520;
+  --background-secondary: #111927;
+  --text-color: #C2E6FF;
+  --link-color: #ff9900;
+  --border-color: #104D87;
+  --button-background: #0D2847;
+  --button-hover: #003362;
+  --button-active: #004074;
+}

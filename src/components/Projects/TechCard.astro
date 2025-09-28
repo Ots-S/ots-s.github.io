@@ -1,0 +1,18 @@
+---
+interface Props {
+  logo: string
+  alt: string
+  name: string
+  experience: string
+  projects: string
+}
+
+const { logo, alt, name, experience, projects } = Astro.props
+---
+
+<div class="bg-white dark:bg-gray-800 shadow-md rounded-xl p-4 text-center w-full max-w-xs transition hover:scale-105 hover:shadow-lg">
+  <img src={logo} alt={alt} class="h-12 mx-auto mb-2" loading="lazy" />
+  <p class="font-semibold text-lg text-gray-800 dark:text-white">{name}</p>
+  <p class="text-sm text-gray-600 dark:text-gray-300">{experience}</p>
+  <p class="text-sm text-gray-600 dark:text-gray-300">{projects}</p>
+</div>
