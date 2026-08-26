@@ -2,13 +2,75 @@
 import ThemeIcon from "../ThemeIcon.astro";
 ---
 
-<nav class="sticky top-0 text-white p-4 w-full z-40">
-  <ul class="flex items-center space-x-6">
-    <li><a href="#" class="hover:text-gray-300">Home</a></li>
-    <li><a href="#skills" class="hover:text-gray-300">Skills</a></li>
-    <li><a href="#projects" class="hover:text-gray-300">Projets</a></li>
-    <li class="ml-auto">
-      <ThemeIcon />
-    </li>
-  </ul>
-</nav>
+<header class="site-nav">
+  <div class="site-shell nav-inner">
+    <a href="#" class="nav-brand">Sébastien Ots</a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+      </ul>
+    </nav>
+    <ThemeIcon />
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 3.75rem;
+  }
+
+  .nav-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+  }
+
+  nav {
+    margin-left: auto;
+  }
+
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    transition: color 0.2s ease;
+  }
+
+  nav a:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .nav-brand {
+      display: none;
+    }
+
+    nav {
+      margin-left: 0;
+      margin-right: auto;
+    }
+  }
+</style>

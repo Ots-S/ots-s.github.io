@@ -1,27 +1,16 @@
 ---
+import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header/Header.astro";
 import Navbar from "../components/NavBar/Navbar.astro";
 import Projects from "../components/Projects/Projects.astro";
 import Skills from "../components/Skills/Skills.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-    />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Sébastien Ots</title>
-  </head>
-  <body class="flex flex-col gap-4">
-    <Navbar />
+<Layout>
+  <Navbar />
+  <main>
     <Header />
     <Skills />
     <Projects />
-  </body>
-</html>
+  </main>
+</Layout>

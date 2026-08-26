@@ -2,35 +2,43 @@
 import TechCard from "./TechCard.astro";
 ---
 
-<div id="skills" class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 section">
-  <TechCard name="HTML">
-    <i class="devicon-html5-plain colored"></i>
-  </TechCard>
-  <TechCard name="CSS">
-    <i class="devicon-css3-plain colored"></i>
-  </TechCard>
-  <TechCard name="Javascript">
-    <i class="devicon-javascript-plain colored"></i>
-  </TechCard>
-  <TechCard name="PHP">
-    <i class="devicon-php-plain"></i>
-  </TechCard>
-  <TechCard name="React">
-    <i class="devicon-react-original colored"></i>
-  </TechCard>
-  <TechCard name="NextJs">
-    <i class="devicon-nextjs-original-wordmark"></i>
-  </TechCard>
-  <TechCard name="Symfony">
-    <i class="devicon-symfony-original"></i>
-  </TechCard>
-  <TechCard name="Astro">
-    <i class="devicon-astro-plain colored"></i>
-  </TechCard>
-  <TechCard name="Tailwind">
-    <i class="devicon-tailwindcss-original colored"></i>
-  </TechCard>
-  <TechCard name="Spring">
-    <i class="devicon-spring-original colored"></i>
-  </TechCard>
-</div>
+<section id="skills" class="skills">
+  <div class="site-shell">
+    <span class="section-label">Compétences</span>
+    <h2 class="section-title">Stack au quotidien</h2>
+    <p class="section-lead">
+      Front, back et APIs — les outils avec lesquels je construis des produits
+      web robustes.
+    </p>
+
+    <ul class="skill-list">
+      <TechCard name="HTML" icon="devicon-html5-plain colored" />
+      <TechCard name="CSS" icon="devicon-css3-plain colored" />
+      <TechCard name="JavaScript" icon="devicon-javascript-plain colored" />
+      <TechCard name="TypeScript" icon="devicon-typescript-plain colored" />
+      <TechCard name="PHP" icon="devicon-php-plain colored" />
+      <TechCard name="React" icon="devicon-react-original colored" />
+      <TechCard name="Next.js" icon="devicon-nextjs-original-wordmark" />
+      <TechCard name="Symfony" icon="devicon-symfony-original" />
+      <TechCard name="Astro" icon="devicon-astro-plain colored" />
+      <TechCard name="Tailwind" icon="devicon-tailwindcss-original colored" />
+      <TechCard name="Spring" icon="devicon-spring-original colored" />
+    </ul>
+  </div>
+</section>
+
+<style>
+  .skills {
+    padding-block: clamp(3.5rem, 8vw, 5.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

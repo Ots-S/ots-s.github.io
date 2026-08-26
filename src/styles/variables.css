@@ -1,21 +1,44 @@
 :root {
-  --background-primary: #FBFDFF;
-  --background-secondary: #F4FAFF;
-  --text-color: #113264;
-  --link-color: #ff6600;
-  --border-color: #5EB1EF;
-  --button-background: #D5EFFF;
-  --button-hover: #E6F4FE;
-  --button-active: #C2E5FF;
+  --bg: #f3f1ec;
+  --bg-elevated: #ebe7df;
+  --ink: #1a2332;
+  --ink-muted: #5c6678;
+  --accent: #e04e2a;
+  --accent-soft: #f4c4b6;
+  --line: #d4cfc4;
+  --surface: #fffdf8;
+  --nav-bg: color-mix(in srgb, var(--bg) 82%, transparent);
+  --hero-wash: radial-gradient(
+      120% 80% at 12% 18%,
+      #f7e6df 0%,
+      transparent 55%
+    ),
+    radial-gradient(90% 70% at 88% 12%, #dfe8f2 0%, transparent 50%),
+    linear-gradient(165deg, #f6f3ed 0%, #ebe6dc 48%, #e4ebe8 100%);
+  --photo-frame: #ebe7df;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: "Outfit", sans-serif;
+  --font-body: "Figtree", sans-serif;
+  --radius: 0.75rem;
+  --max: 72rem;
 }
 
 html.dark {
-  --background-primary: #0D1520;
-  --background-secondary: #111927;
-  --text-color: #C2E6FF;
-  --link-color: #ff9900;
-  --border-color: #104D87;
-  --button-background: #0D2847;
-  --button-hover: #003362;
-  --button-active: #004074;
+  --bg: #12161e;
+  --bg-elevated: #1a2030;
+  --ink: #eef2f7;
+  --ink-muted: #9aa3b5;
+  --accent: #ff6b45;
+  --accent-soft: #5a2e24;
+  --line: #2a3344;
+  --surface: #181e2a;
+  --nav-bg: color-mix(in srgb, var(--bg) 78%, transparent);
+  --hero-wash: radial-gradient(
+      110% 70% at 10% 20%,
+      #3a221c 0%,
+      transparent 55%
+    ),
+    radial-gradient(80% 60% at 90% 10%, #1c2a3d 0%, transparent 50%),
+    linear-gradient(165deg, #141820 0%, #12161e 55%, #10151c 100%);
+  --photo-frame: #1a2030;
 }

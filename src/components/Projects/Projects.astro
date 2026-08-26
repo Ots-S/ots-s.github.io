@@ -2,75 +2,122 @@
 import ProjectCard from "../ProjectCard/ProjectCard.astro";
 ---
 
-<section id="projects" class="grid md:grid-cols-2 gap-4">
-  <ProjectCard
-    image="/datahub/home.png"
-    name="Datahub"
-    category="FRONT / API"
-    technos="NEXT JS / SYMFONY - API PLATFORM"
-    description="Intranet et Extranet d'Euratechnologies"
-    url="https://auth.datahub.euratechnologies.com/auth/login"
-  />
-  <ProjectCard
-    image="/euratechnologies/home.png"
-    name="EuraTechnologies"
-    category="FRONT / BACK"
-    technos="NEXT JS / DIRECTUS"
-    description="Création annuaire entreprise et offres d'emploi"
-    url="https://www.euratechnologies.com"
-  />
-  <ProjectCard
-    image="/manitou/home.png"
-    name="Manitou Reduce"
-    category="FRONT"
-    technos="NEXT JS"
-    description="Calculateur de données machines"
-    url="https://www.manitou.com/fr-BI/reduce-calculators"
-  />
-  <ProjectCard
-    image="/neoweb/home.png"
-    name="Neoweb"
-    category="FRONT"
-    technos="WORDPRESS"
-    description="Site vitre agence web"
-    url="www.neoweb.fr"
-  />
-  <ProjectCard
-    image="/anim-en-live/home1.png"
-    name="Anim en live"
-    category="BACK / FRONT"
-    technos="SYMFONY HTML CSS"
-    description="Intégration et API"
-    url="https://animenlive.org"
-  />
-  <ProjectCard
-    image="/chiens-guides-alienor/home.png"
-    name="Chiens guides d'alienor"
-    category="FRONT"
-    technos="HTML CSS"
-    description="Intégration"
-    url="https://www.chiensguides-alienor.org"
-  />
-  <ProjectCard
-    image="/gregory-lemarchal/home.png"
-    name="Association Grégory LeMarchal"
-    category="FRONT"
-    technos="HTML CSS"
-    description="Intégration"
-    url="https://www.association-gregorylemarchal.org"
-  />
-  <ProjectCard
-    image="/lekol/schools-small.png"
-    name="LEKOL"
-    category="API"
-    technos="JAVA - SPRING"
-    description="Projet réalisé pour un client dans le cadre de ma fomation de développeur web. Réalisation d'une API, de son back-office et de sa documentation"
-  />
-  <ProjectCard
-    image="/serjee/suggestions-small.png"
-    name="SERJEE"
-    category="APP"
-    technos="JAVASCRIPT - REACT"
-    description="Projet de stage. Réalisation d'une web app de conseil de vins"
-  />
+<section id="projects" class="projects">
+  <div class="site-shell">
+    <span class="section-label">Projets</span>
+    <h2 class="section-title">Réalisations sélectionnées</h2>
+    <p class="section-lead">
+      Sites, apps et APIs livrés pour des clients et en formation — du produit
+      métier à l’intégration soignée.
+    </p>
+
+    <div class="grid">
+      <ProjectCard
+        image="/datahub/home.png"
+        name="Datahub"
+        category="Front / API"
+        technos="Next.js · Symfony · API Platform"
+        description="Intranet et extranet d'EuraTechnologies."
+        url="https://auth.datahub.euratechnologies.com/auth/login"
+      />
+      <ProjectCard
+        image="/euratechnologies/home.png"
+        name="EuraTechnologies"
+        category="Front / Back"
+        technos="Next.js · Directus"
+        description="Annuaire entreprises et offres d'emploi."
+        url="https://www.euratechnologies.com"
+      />
+      <ProjectCard
+        image="/manitou/home.png"
+        name="Manitou Reduce"
+        category="Front"
+        technos="Next.js"
+        description="Calculateur de données machines."
+        url="https://www.manitou.com/fr-BI/reduce-calculators"
+      />
+      <ProjectCard
+        image="/neoweb/home.png"
+        name="Neoweb"
+        category="Front"
+        technos="WordPress"
+        description="Site vitrine d'agence web."
+        url="https://www.neoweb.fr"
+      />
+      <ProjectCard
+        image="/anim-en-live/home1.png"
+        name="Anim en live"
+        category="Back / Front"
+        technos="Symfony · HTML · CSS"
+        description="Intégration et API."
+        url="https://animenlive.org"
+      />
+      <ProjectCard
+        image="/chiens-guides-alienor/home.png"
+        name="Chiens guides d'Aliénor"
+        category="Front"
+        technos="HTML · CSS"
+        description="Intégration du site associatif."
+        url="https://www.chiensguides-alienor.org"
+      />
+      <ProjectCard
+        image="/gregory-lemarchal/home.png"
+        name="Association Grégory Lemarchal"
+        category="Front"
+        technos="HTML · CSS"
+        description="Intégration du site associatif."
+        url="https://www.association-gregorylemarchal.org"
+      />
+      <ProjectCard
+        image="/lekol/schools-small.png"
+        name="Lekol"
+        category="API"
+        technos="Java · Spring"
+        description="API, back-office et documentation — projet client en formation."
+      />
+      <ProjectCard
+        image="/serjee/suggestions-small.png"
+        name="Serjee"
+        category="App"
+        technos="JavaScript · React"
+        description="Web app de conseil en vins — projet de stage."
+      />
+    </div>
+  </div>
 </section>
+
+<footer class="site-footer">
+  <div class="site-shell">
+    <p>© {new Date().getFullYear()} Sébastien Ots</p>
+  </div>
+</footer>
+
+<style>
+  .projects {
+    padding-block: clamp(3.5rem, 8vw, 5.5rem) clamp(4rem, 10vw, 6.5rem);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.25rem;
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 1.5rem;
+  }
+
+  .site-footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 720px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
