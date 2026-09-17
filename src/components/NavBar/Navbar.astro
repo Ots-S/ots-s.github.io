@@ -4,7 +4,6 @@ import ThemeIcon from "../ThemeIcon.astro";
 
 <header class="site-nav">
   <div class="site-shell nav-inner">
-    <a href="#" class="nav-brand">Sébastien Ots</a>
     <nav aria-label="Navigation principale">
       <ul>
         <li><a href="#skills">Compétences</a></li>
@@ -32,15 +31,8 @@ import ThemeIcon from "../ThemeIcon.astro";
     min-height: 3.75rem;
   }
 
-  .nav-brand {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: -0.02em;
-  }
-
   nav {
-    margin-left: auto;
+    margin-right: auto;
   }
 
   ul {
@@ -61,16 +53,5 @@ import ThemeIcon from "../ThemeIcon.astro";
 
   nav a:hover {
     color: var(--ink);
-  }
-
-  @media (max-width: 640px) {
-    .nav-brand {
-      display: none;
-    }
-
-    nav {
-      margin-left: 0;
-      margin-right: auto;
-    }
   }
 </style>
