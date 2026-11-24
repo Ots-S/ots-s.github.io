@@ -1,0 +1,271 @@
+---
+const experiences = [
+  {
+    role: "Développeur Fullstack",
+    company: "Neoweb",
+    period: "Août 2022 — Juillet 2026",
+    duration: "4 ans",
+    context: "Équipe de 3, full remote",
+    summary:
+      "Développement et évolution d’applications métiers fullstack en production (CRM, outils industriels, facturation, logistique).",
+    projects: [
+      {
+        name: "EuraTechnologies — Intranet / Extranet / Auth / API",
+        points: [
+          "Back-office métier : entreprises, contacts, alumni, événements, rendez-vous, médias, indicateurs et réservations.",
+          "Espace startups : accompagnement, documents, mentors, DocuSign, Jooxter, TeamTailor.",
+          "Auth : 2FA, sessions, SSO Microsoft, contrôle d’accès.",
+          "API Symfony / API Platform consommée par plusieurs fronts ; Doctrine, JWT, Messenger, Redis, tests.",
+          "CI/CD GitHub Actions, Docker, déploiements dev / staging / prod.",
+        ],
+        stack: "React 18 · Next.js 13 · TypeScript · Symfony 6 · API Platform · Refine · Docker",
+      },
+      {
+        name: "Manitou Reduce",
+        points: [
+          "Calculateur de consommation et de coût total de possession (TCO).",
+          "Comparaison / personnalisation machines, graphiques et rapports PDF multilingues.",
+          "Intégration au site Manitou via iframe.",
+        ],
+        stack: "Next.js · TypeScript · Redux Toolkit · Chart.js · Tailwind · react-pdf",
+      },
+      {
+        name: "Sogemin — API badges",
+        points: [
+          "Reprise du flux de facturation (remplacement Octobat → Evoliz).",
+          "Génération de factures, TVA, notifications et sync avec Optima.",
+        ],
+        stack: "Laravel 8 · PHP · Dompdf · jobs Laravel",
+      },
+      {
+        name: "QR Code (Orange)",
+        points: [
+          "App de mise en relation téléphonique via QR code (front + API).",
+          "Intégration Twilio (appels, SMS, callbacks) et CI/CD.",
+        ],
+        stack: "React 19 · Vite · Express 5 · Twilio · Vitest",
+      },
+      {
+        name: "Biopath",
+        points: [
+          "Évolution thème WordPress sur mesure, formulaires métier, webhooks et SFTP.",
+        ],
+        stack: "WordPress · PHP · Gravity Forms · ACF",
+      },
+    ],
+  },
+  {
+    role: "Développeur Fullstack",
+    company: "Simplon.prod",
+    period: "Janvier 2021 — Août 2022",
+    duration: "1 an 7 mois",
+    context: "Équipe de 5, full remote, agile",
+    summary:
+      "Développement fullstack et intégration sur une plateforme d’e-learning et des sites WordPress.",
+    projects: [
+      {
+        name: "Plateforme d’e-learning & sites clients",
+        points: [
+          "Nouvelles fonctionnalités et composants adaptés aux besoins métier.",
+          "Intégration d’interfaces à partir de maquettes graphiques.",
+          "Sites WordPress : thèmes, contenus, responsive et maintenance.",
+        ],
+        stack: "Laravel · Twig · Tailwind · WordPress",
+      },
+    ],
+  },
+  {
+    role: "Développeur Front-end",
+    company: "Wine for All",
+    period: "Mai 2020 — Octobre 2020",
+    duration: "6 mois · stage",
+    context: "Équipe de 2",
+    summary:
+      "Développement front-end React / Material-UI d’une application web mobile-first (Serjee).",
+    projects: [
+      {
+        name: "Serjee",
+        points: [
+          "Nouvelles fonctionnalités React et interactions avancées (drag & drop, formulaires multi-étapes).",
+          "Migration progressive class → composants fonctionnels.",
+          "Correction d’anomalies et montée en compétence React.",
+        ],
+        stack: "React · Material UI",
+      },
+    ],
+  },
+];
+---
+
+<section id="experiences" class="experiences">
+  <div class="site-shell">
+    <span class="section-label">Parcours</span>
+    <h2 class="section-title">Expériences</h2>
+    <p class="section-lead">
+      Plus de 5 ans sur des applications métiers fullstack — React, Next.js et
+      Symfony — en environnement agile.
+    </p>
+
+    <ol class="timeline">
+      {
+        experiences.map((exp) => (
+          <li class="job">
+            <div class="job-header">
+              <div class="job-heading">
+                <h3>
+                  {exp.role}
+                  <span class="job-at"> · {exp.company}</span>
+                </h3>
+                <p class="job-meta">
+                  <time>{exp.period}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{exp.duration}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{exp.context}</span>
+                </p>
+              </div>
+            </div>
+            <p class="job-summary">{exp.summary}</p>
+            <div class="job-projects">
+              {exp.projects.map((project) => (
+                <article class="mission">
+                  <h4>{project.name}</h4>
+                  <ul>
+                    {project.points.map((point) => (
+                      <li>{point}</li>
+                    ))}
+                  </ul>
+                  <p class="mission-stack">{project.stack}</p>
+                </article>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <aside class="formation">
+      <span class="section-label">Formation</span>
+      <p>
+        <strong>2020 — Titre RNCP Développeur web et web mobile (Bac +2)</strong>
+        <br />
+        Wild Code School Toulouse
+      </p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .experiences {
+    padding-block: clamp(3.5rem, 8vw, 5.5rem) clamp(2rem, 4vw, 2.75rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline {
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2.75rem;
+  }
+
+  .job {
+    position: relative;
+    padding-left: 1.35rem;
+    border-left: 2px solid var(--line);
+  }
+
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -0.4rem;
+    top: 0.35rem;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+
+  .job-header {
+    margin-bottom: 0.65rem;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .job-at {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.55rem;
+    margin: 0.4rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+
+  .job-summary {
+    margin: 0 0 1.15rem;
+    max-width: 42rem;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .job-projects {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .mission h4 {
+    margin: 0 0 0.45rem;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 650;
+    color: var(--ink);
+  }
+
+  .mission ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .mission li + li {
+    margin-top: 0.3rem;
+  }
+
+  .mission-stack {
+    margin: 0.55rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink);
+    opacity: 0.78;
+  }
+
+  .formation {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .formation p {
+    margin: 0.35rem 0 0;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .formation strong {
+    color: var(--ink);
+    font-weight: 650;
+  }
+</style>
