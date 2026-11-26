@@ -146,11 +146,40 @@ const experiences = [
 
     <aside class="formation">
       <span class="section-label">Formation</span>
-      <p>
-        <strong>2020 — Titre RNCP Développeur web et web mobile (Bac +2)</strong>
-        <br />
-        Wild Code School Toulouse
-      </p>
+      <ul class="formation-list">
+        <li>
+          <strong>2020 — Titre RNCP Développeur web et web mobile (Bac +2)</strong>
+          <span class="formation-meta">Wild Code School Toulouse</span>
+        </li>
+        <li>
+          <strong>2026 — Learn Node.js</strong>
+          <span class="formation-meta">
+            Scrimba · 3,8 h · 50 leçons · 26 novembre 2026
+          </span>
+          <a
+            class="formation-link"
+            href="https://scrimba.com/@Ots-S:certs;cert22z7m4z2fLh3mEv7DSzXZ1n29GPCmFBqDABH38ov9n9n"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Voir le certificat
+          </a>
+        </li>
+        <li>
+          <strong>2026 — Advanced React</strong>
+          <span class="formation-meta">
+            Scrimba · 18,8 h · 240 leçons · 29 avril 2026
+          </span>
+          <a
+            class="formation-link"
+            href="https://scrimba.com/@Ots-S:certs;cert2uNje7fs8efyxg7uEGfGKmAtLn8XyF2JCVB"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Voir le certificat
+          </a>
+        </li>
+      </ul>
     </aside>
   </div>
 </section>
@@ -258,14 +287,40 @@ const experiences = [
     border-top: 1px solid var(--line);
   }
 
-  .formation p {
-    margin: 0.35rem 0 0;
-    color: var(--ink-muted);
-    line-height: 1.55;
+  .formation-list {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .formation-list li {
+    display: grid;
+    gap: 0.2rem;
   }
 
   .formation strong {
     color: var(--ink);
     font-weight: 650;
+  }
+
+  .formation-meta {
+    color: var(--ink-muted);
+    line-height: 1.45;
+    font-size: 0.95rem;
+  }
+
+  .formation-link {
+    width: fit-content;
+    margin-top: 0.15rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    transition: opacity 0.2s ease;
+  }
+
+  .formation-link:hover {
+    opacity: 0.8;
   }
 </style>
