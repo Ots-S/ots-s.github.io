@@ -8,6 +8,25 @@ interface Props {
 }
 
 const { lang = "fr" } = Astro.props;
+
+const core = [
+  { name: "React", icon: "devicon-react-original colored" },
+  { name: "TypeScript", icon: "devicon-typescript-plain colored" },
+  { name: "Next.js", icon: "devicon-nextjs-original-wordmark" },
+  { name: "Symfony", icon: "devicon-symfony-original" },
+  { name: "JavaScript", icon: "devicon-javascript-plain colored" },
+  { name: "PHP", icon: "devicon-php-plain colored" },
+  { name: "HTML", icon: "devicon-html5-plain colored" },
+  { name: "CSS", icon: "devicon-css3-plain colored" },
+  { name: "Tailwind", icon: "devicon-tailwindcss-original colored" },
+];
+
+const familiar = [
+  { name: "Node.js", icon: "devicon-nodejs-plain colored" },
+  { name: "Astro", icon: "devicon-astro-plain colored" },
+  { name: "Java", icon: "devicon-java-plain colored" },
+  { name: "Spring", icon: "devicon-spring-original colored" },
+];
 ---
 
 <section id="skills" class="skills">
@@ -16,19 +35,29 @@ const { lang = "fr" } = Astro.props;
     <h2 class="section-title">{t(lang, "skills.title")}</h2>
     <p class="section-lead">{t(lang, "skills.lead")}</p>
 
-    <ul class="skill-list">
-      <TechCard name="React" icon="devicon-react-original colored" />
-      <TechCard name="TypeScript" icon="devicon-typescript-plain colored" />
-      <TechCard name="Next.js" icon="devicon-nextjs-original-wordmark" />
-      <TechCard name="Symfony" icon="devicon-symfony-original" />
-      <TechCard name="JavaScript" icon="devicon-javascript-plain colored" />
-      <TechCard name="HTML" icon="devicon-html5-plain colored" />
-      <TechCard name="CSS" icon="devicon-css3-plain colored" />
-      <TechCard name="PHP" icon="devicon-php-plain colored" />
-      <TechCard name="Astro" icon="devicon-astro-plain colored" />
-      <TechCard name="Tailwind" icon="devicon-tailwindcss-original colored" />
-      <TechCard name="Spring" icon="devicon-spring-original colored" />
-    </ul>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <h3 class="skill-group-title">{t(lang, "skills.core")}</h3>
+        <ul class="skill-list">
+          {
+            core.map((tech) => (
+              <TechCard name={tech.name} icon={tech.icon} />
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="skill-group">
+        <h3 class="skill-group-title">{t(lang, "skills.familiar")}</h3>
+        <ul class="skill-list is-familiar">
+          {
+            familiar.map((tech) => (
+              <TechCard name={tech.name} icon={tech.icon} />
+            ))
+          }
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -38,12 +67,33 @@ const { lang = "fr" } = Astro.props;
     border-bottom: 1px solid var(--line);
   }
 
+  .skill-groups {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .skill-group-title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--ink-muted);
+  }
+
   .skill-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.65rem;
-    margin: 2rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .skill-list.is-familiar :global(.skill-item) {
+    background: transparent;
+    font-weight: 500;
+    color: var(--ink-muted);
   }
 </style>

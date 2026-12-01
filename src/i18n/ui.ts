@@ -26,6 +26,8 @@ const ui = {
     "skills.title": "Stack au quotidien",
     "skills.lead":
       "Front, back et APIs — les outils avec lesquels je construis des produits web robustes.",
+    "skills.core": "Stack principale",
+    "skills.familiar": "Aussi pratiqué",
     "experiences.label": "Parcours",
     "experiences.title": "Expériences",
     "experiences.lead":
@@ -61,6 +63,8 @@ const ui = {
     "skills.title": "Everyday stack",
     "skills.lead":
       "Front, back and APIs — the tools I use to build solid web products.",
+    "skills.core": "Core stack",
+    "skills.familiar": "Also familiar with",
     "experiences.label": "Career",
     "experiences.title": "Experience",
     "experiences.lead":
