@@ -7,27 +7,32 @@ const experiences = [
     duration: "4 ans",
     context: "Équipe de 3, full remote",
     summary:
-      "Développement et évolution d’applications métiers fullstack en production (CRM, outils industriels, facturation, logistique).",
+      "Développeur full-stack à dominante React sur des applications métiers en production — modules portés de bout en bout, évolutions et fiabilisation sur plusieurs années.",
     projects: [
       {
-        name: "EuraTechnologies — Intranet / Extranet / Auth / API",
+        name: "Datahub — EuraTechnologies (Intranet / Extranet / API)",
         points: [
-          "Back-office métier : entreprises, contacts, alumni, événements, rendez-vous, médias, indicateurs et réservations.",
-          "Espace startups : accompagnement, documents, mentors, DocuSign, Jooxter, TeamTailor.",
-          "Auth : 2FA, sessions, SSO Microsoft, contrôle d’accès.",
-          "API Symfony / API Platform consommée par plusieurs fronts ; Doctrine, JWT, Messenger, Redis, tests.",
-          "CI/CD GitHub Actions, Docker, déploiements dev / staging / prod.",
+          "Plateforme métier d’incubateur : startups, promotions, alumni, événements, documents, badges, rôles et permissions.",
+          "Module Animations (API Symfony + fronts) : CRUD, récurrence, inscriptions, ACL, calendrier, ICS Outlook/Google, emails et rappels.",
+          "Parcours Alumni (front + règles métier) : demandes, modération, accès extranet / jobboard, gestion des rôles.",
+          "Meetings extranet : détail, réservation, restrictions, rappels 24h/48h ; intégration HubSpot (sync entreprises, contacts, statuts).",
+          "My Promotions / documents : corrections full-stack (mutations PATCH, fusion de collections, invalidation cache Refine).",
+          "Auth : 2FA, sessions, SSO Microsoft ; maintenance prod (ACL, Sentry, perfs listes, CI/CD Docker / GitHub Actions).",
         ],
-        stack: "React 18 · Next.js 13 · TypeScript · Symfony 6 · API Platform · Refine · Docker",
+        stack:
+          "React 18 · Next.js · TypeScript · Refine · react-hook-form · Symfony · API Platform · JWT / SAML · Redis · Docker",
       },
       {
         name: "Manitou Reduce",
         points: [
-          "Calculateur de consommation et de coût total de possession (TCO).",
-          "Comparaison / personnalisation machines, graphiques et rapports PDF multilingues.",
-          "Intégration au site Manitou via iframe.",
+          "Projet initié ailleurs ; ownership produit ensuite sur le calculateur embarqué en iframe chez Manitou.",
+          "Calculateurs Fuel / TCO interactifs : defaults API, sliders, résultats multi-périodes, garde-fous numériques.",
+          "Comparaison de machines, custom machine, devises et catégories dynamiques, search machines.",
+          "Intégration iframe (pages dédiées, responsive, frame-ancestors) et rapports PDF multilingues (react-pdf).",
+          "i18n (dont japonais) et fiabilisation prod : loadings, edge cases de calcul, logger API.",
         ],
-        stack: "Next.js · TypeScript · Redux Toolkit · Chart.js · Tailwind · react-pdf",
+        stack:
+          "React 18 · Next.js · TypeScript · Redux Toolkit · react-hook-form · Tailwind · Chart.js · react-pdf · i18next",
       },
       {
         name: "Sogemin — API badges",
@@ -102,8 +107,8 @@ const experiences = [
     <span class="section-label">Parcours</span>
     <h2 class="section-title">Expériences</h2>
     <p class="section-lead">
-      Plus de 5 ans sur des applications métiers fullstack — React, Next.js et
-      Symfony — en environnement agile.
+      Plus de 5 ans sur des applications métiers en production — React / Next.js
+      et Symfony — avec ownership de modules et maintenance long terme.
     </p>
 
     <ol class="timeline">
