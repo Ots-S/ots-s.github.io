@@ -1,22 +1,27 @@
 ---
 import "../styles/global.css";
+import type { Lang } from "../i18n/ui";
+import { t } from "../i18n/ui";
 
 interface Props {
+  lang?: Lang;
   title?: string;
+  description?: string;
 }
 
-const { title = "Sébastien Ots — Développeur web" } = Astro.props;
+const {
+  lang = "fr",
+  title = t(lang, "meta.title"),
+  description = t(lang, "meta.description"),
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Portfolio de Sébastien Ots, développeur web — Next.js, Symfony, React."
-    />
+    <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,6 +33,8 @@ const { title = "Sébastien Ots — Développeur web" } = Astro.props;
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
     />
+    <link rel="alternate" hreflang="fr" href="https://ots-s.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://ots-s.github.io/en/" />
     <title>{title}</title>
     <script is:inline>
       const theme = (() => {

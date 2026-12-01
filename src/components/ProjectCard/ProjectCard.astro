@@ -1,18 +1,33 @@
 ---
-const { name, image, category, technos, description, url } = Astro.props;
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  name: string;
+  image: string;
+  category: string;
+  technos: string;
+  description: string;
+  url?: string;
+  lang?: Lang;
+}
+
+const { name, image, category, technos, description, url, lang = "fr" } =
+  Astro.props;
 const isLink = Boolean(url);
 const href = url
   ? url.startsWith("http")
     ? url
     : `https://${url}`
   : undefined;
+const alt =
+  lang === "en" ? `Preview of the ${name} project` : `Aperçu du projet ${name}`;
 ---
 
 {
   isLink ? (
     <a class="project" href={href} target="_blank" rel="noopener noreferrer">
       <div class="project-thumb">
-        <img src={image} alt={`Aperçu du projet ${name}`} loading="lazy" />
+        <img src={image} alt={alt} loading="lazy" />
       </div>
       <div class="project-meta">
         <div class="project-meta-top">
@@ -26,7 +41,7 @@ const href = url
   ) : (
     <article class="project is-static">
       <div class="project-thumb">
-        <img src={image} alt={`Aperçu du projet ${name}`} loading="lazy" />
+        <img src={image} alt={alt} loading="lazy" />
       </div>
       <div class="project-meta">
         <div class="project-meta-top">

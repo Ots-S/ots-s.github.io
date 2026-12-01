@@ -1,17 +1,45 @@
 ---
 import ThemeIcon from "../ThemeIcon.astro";
+import type { Lang } from "../../i18n/ui";
+import { languages, t } from "../../i18n/ui";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "fr" } = Astro.props;
+const homeHref = lang === "en" ? "/en/" : "/";
 ---
 
 <header class="site-nav">
   <div class="site-shell nav-inner">
-    <nav aria-label="Navigation principale">
+    <nav aria-label={t(lang, "nav.aria")}>
       <ul>
-        <li><a href="#skills">Compétences</a></li>
-        <li><a href="#experiences">Expériences</a></li>
-        <li><a href="#projects">Projets</a></li>
+        <li><a href={`${homeHref}#skills`}>{t(lang, "nav.skills")}</a></li>
+        <li>
+          <a href={`${homeHref}#experiences`}>{t(lang, "nav.experiences")}</a>
+        </li>
+        <li><a href={`${homeHref}#projects`}>{t(lang, "nav.projects")}</a></li>
       </ul>
     </nav>
-    <ThemeIcon />
+
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label={t(lang, "nav.langAria")}>
+        {
+          (Object.keys(languages) as Lang[]).map((code) => (
+            <a
+              href={code === "en" ? "/en/" : "/"}
+              class:list={["lang-link", { active: lang === code }]}
+              aria-current={lang === code ? "page" : undefined}
+              hreflang={code}
+            >
+              {languages[code]}
+            </a>
+          ))
+        }
+      </div>
+      <ThemeIcon lang={lang} />
+    </div>
   </div>
 </header>
 
@@ -54,5 +82,44 @@ import ThemeIcon from "../ThemeIcon.astro";
 
   nav a:hover {
     color: var(--ink);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    padding: 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .lang-link {
+    min-width: 2.1rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: calc(var(--radius) - 0.15rem);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: var(--ink-muted);
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .lang-link:hover {
+    color: var(--ink);
+  }
+
+  .lang-link.active {
+    background: var(--accent);
+    color: #fffdf8;
   }
 </style>

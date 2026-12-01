@@ -1,16 +1,24 @@
 ---
+import type { Lang } from "../../i18n/ui";
+import { t } from "../../i18n/ui";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "fr" } = Astro.props;
 ---
 
-<section class="hero" aria-label="Présentation">
+<section class="hero" aria-label={t(lang, "hero.aria")}>
   <div class="site-shell hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow anim-rise">Développeur web</p>
+      <p class="eyebrow anim-rise">{t(lang, "hero.eyebrow")}</p>
       <h1 class="anim-rise anim-rise-delay-1">
         <span class="name-line">Sébastien</span>
         <span class="name-line">Ots</span>
       </h1>
       <p class="lead anim-rise anim-rise-delay-2">
-        Je transforme vos idées en applications performantes et intuitives.
+        {t(lang, "hero.lead")}
       </p>
       <div class="ctas anim-rise anim-rise-delay-3">
         <a

@@ -1,112 +1,20 @@
 ---
-const experiences = [
-  {
-    role: "Développeur Fullstack",
-    company: "Neoweb",
-    period: "Août 2022 — Juillet 2026",
-    duration: "4 ans",
-    context: "Équipe de 3, full remote",
-    summary:
-      "Développement et évolution d’applications métiers fullstack en production, avec une dominante React.",
-    projects: [
-      {
-        name: "Datahub — EuraTechnologies (Intranet / Extranet / API)",
-        points: [
-          "Plateforme métier d’incubateur : startups, promotions, alumni, événements, documents, badges et permissions.",
-          "Module Animations (API + fronts) : événements, récurrence, inscriptions, calendrier, ICS et notifications.",
-          "Parcours Alumni et Meetings extranet : demandes, modération, réservation et rappels.",
-          "Intégration HubSpot pour l’import et la synchronisation des startups dans Datahub.",
-          "Auth (2FA, SSO Microsoft) et maintenance en production.",
-        ],
-        stack:
-          "React 18 · Next.js · TypeScript · Refine · Symfony · API Platform · Docker",
-      },
-      {
-        name: "Manitou Reduce",
-        points: [
-          "Calculateurs Fuel / TCO interactifs et comparaison de machines.",
-          "Custom machine, devises dynamiques et génération de rapports PDF.",
-          "Intégration iframe sur les sites Manitou et i18n.",
-        ],
-        stack:
-          "React 18 · Next.js · TypeScript · Redux Toolkit · Tailwind · react-pdf · i18next",
-      },
-      {
-        name: "Sogemin — API badges",
-        points: [
-          "Reprise du flux de facturation (remplacement Octobat → Evoliz).",
-          "Génération de factures, TVA, notifications et sync avec Optima.",
-        ],
-        stack: "Laravel 8 · PHP · Dompdf · jobs Laravel",
-      },
-      {
-        name: "QR Code (Orange)",
-        points: [
-          "App de mise en relation téléphonique via QR code (front + API).",
-          "Intégration Twilio (appels, SMS, callbacks) et CI/CD.",
-        ],
-        stack: "React 19 · Vite · Express 5 · Twilio · Vitest",
-      },
-      {
-        name: "Biopath",
-        points: [
-          "Évolution thème WordPress sur mesure, formulaires métier, webhooks et SFTP.",
-        ],
-        stack: "WordPress · PHP · Gravity Forms · ACF",
-      },
-    ],
-  },
-  {
-    role: "Développeur Fullstack",
-    company: "Simplon.prod",
-    period: "Janvier 2021 — Août 2022",
-    duration: "1 an 7 mois",
-    context: "Équipe de 5, full remote, agile",
-    summary:
-      "Développement fullstack et intégration sur une plateforme d’e-learning et des sites WordPress.",
-    projects: [
-      {
-        name: "Plateforme d’e-learning & sites clients",
-        points: [
-          "Nouvelles fonctionnalités et composants adaptés aux besoins métier.",
-          "Intégration d’interfaces à partir de maquettes graphiques.",
-          "Sites WordPress : thèmes, contenus, responsive et maintenance.",
-        ],
-        stack: "Laravel · Twig · Tailwind · WordPress",
-      },
-    ],
-  },
-  {
-    role: "Développeur Front-end",
-    company: "Wine for All",
-    period: "Mai 2020 — Octobre 2020",
-    duration: "6 mois · stage",
-    context: "Équipe de 2",
-    summary:
-      "Développement front-end React / Material-UI d’une application web mobile-first (Serjee).",
-    projects: [
-      {
-        name: "Serjee",
-        points: [
-          "Nouvelles fonctionnalités React et interactions avancées (drag & drop, formulaires multi-étapes).",
-          "Migration progressive class → composants fonctionnels.",
-          "Correction d’anomalies et montée en compétence React.",
-        ],
-        stack: "React · Material UI",
-      },
-    ],
-  },
-];
+import type { Lang } from "../../i18n/ui";
+import { getExperiences, t } from "../../i18n/ui";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "fr" } = Astro.props;
+const experiences = getExperiences(lang);
 ---
 
 <section id="experiences" class="experiences">
   <div class="site-shell">
-    <span class="section-label">Parcours</span>
-    <h2 class="section-title">Expériences</h2>
-    <p class="section-lead">
-      Plus de 5 ans sur des applications métiers fullstack — React, Next.js et
-      Symfony — en environnement agile.
-    </p>
+    <span class="section-label">{t(lang, "experiences.label")}</span>
+    <h2 class="section-title">{t(lang, "experiences.title")}</h2>
+    <p class="section-lead">{t(lang, "experiences.lead")}</p>
 
     <ol class="timeline">
       {
@@ -147,38 +55,34 @@ const experiences = [
     </ol>
 
     <aside class="formation">
-      <span class="section-label">Formation</span>
+      <span class="section-label">{t(lang, "formation.label")}</span>
       <ul class="formation-list">
         <li>
-          <strong>2020 — Titre RNCP Développeur web et web mobile (Bac +2)</strong>
+          <strong>{t(lang, "formation.rncp")}</strong>
           <span class="formation-meta">Wild Code School Toulouse</span>
         </li>
         <li>
-          <strong>2026 — Learn Node.js</strong>
-          <span class="formation-meta">
-            Scrimba · 3,8 h · 50 leçons · 26 novembre 2026
-          </span>
+          <strong>{t(lang, "formation.node")}</strong>
+          <span class="formation-meta">{t(lang, "formation.nodeMeta")}</span>
           <a
             class="formation-link"
             href="https://scrimba.com/@Ots-S:certs;cert22z7m4z2fLh3mEv7DSzXZ1n29GPCmFBqDABH38ov9n9n"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Voir le certificat
+            {t(lang, "formation.certLink")}
           </a>
         </li>
         <li>
-          <strong>2026 — Advanced React</strong>
-          <span class="formation-meta">
-            Scrimba · 18,8 h · 240 leçons · 29 avril 2026
-          </span>
+          <strong>{t(lang, "formation.react")}</strong>
+          <span class="formation-meta">{t(lang, "formation.reactMeta")}</span>
           <a
             class="formation-link"
             href="https://scrimba.com/@Ots-S:certs;cert2uNje7fs8efyxg7uEGfGKmAtLn8XyF2JCVB"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Voir le certificat
+            {t(lang, "formation.certLink")}
           </a>
         </li>
       </ul>

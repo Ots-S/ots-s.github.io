@@ -1,87 +1,36 @@
 ---
 import ProjectCard from "../ProjectCard/ProjectCard.astro";
+import type { Lang } from "../../i18n/ui";
+import { getProjects, t } from "../../i18n/ui";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "fr" } = Astro.props;
+const projects = getProjects(lang);
 ---
 
 <section id="projects" class="projects">
   <div class="site-shell">
-    <span class="section-label">Projets</span>
-    <h2 class="section-title">Réalisations sélectionnées</h2>
-    <p class="section-lead">
-      Sites, apps et APIs livrés pour des clients et en formation — du produit
-      métier à l’intégration soignée.
-    </p>
+    <span class="section-label">{t(lang, "projects.label")}</span>
+    <h2 class="section-title">{t(lang, "projects.title")}</h2>
+    <p class="section-lead">{t(lang, "projects.lead")}</p>
 
     <div class="grid">
-      <ProjectCard
-        image="/datahub/home.png"
-        name="Datahub"
-        category="Front / API"
-        technos="Next.js · Symfony · API Platform"
-        description="Intranet et extranet métier d'EuraTechnologies."
-        url="https://auth.datahub.euratechnologies.com/auth/login"
-      />
-      <ProjectCard
-        image="/euratechnologies/home.png"
-        name="EuraTechnologies"
-        category="Front / Back"
-        technos="Next.js · Directus"
-        description="Annuaire entreprises et offres d'emploi."
-        url="https://www.euratechnologies.com"
-      />
-      <ProjectCard
-        image="/manitou/home.png"
-        name="Manitou Reduce"
-        category="Front"
-        technos="Next.js"
-        description="Calculateur Fuel/TCO embarqué en iframe."
-        url="https://www.manitou.com/fr-BI/reduce-calculators"
-      />
-      <ProjectCard
-        image="/neoweb/home.png"
-        name="Neoweb"
-        category="Front"
-        technos="WordPress"
-        description="Site vitrine d'agence web."
-        url="https://www.neoweb.fr"
-      />
-      <ProjectCard
-        image="/anim-en-live/home1.png"
-        name="Anim en live"
-        category="Back / Front"
-        technos="Symfony · HTML · CSS"
-        description="Intégration et API."
-        url="https://animenlive.org"
-      />
-      <ProjectCard
-        image="/chiens-guides-alienor/home.png"
-        name="Chiens guides d'Aliénor"
-        category="Front"
-        technos="HTML · CSS"
-        description="Intégration du site associatif."
-        url="https://www.chiensguides-alienor.org"
-      />
-      <ProjectCard
-        image="/gregory-lemarchal/home.png"
-        name="Association Grégory Lemarchal"
-        category="Front"
-        technos="HTML · CSS"
-        description="Intégration du site associatif."
-        url="https://www.association-gregorylemarchal.org"
-      />
-      <ProjectCard
-        image="/lekol/schools-small.png"
-        name="Lekol"
-        category="API"
-        technos="Java · Spring"
-        description="API, back-office et documentation — projet client en formation."
-      />
-      <ProjectCard
-        image="/serjee/suggestions-small.png"
-        name="Serjee"
-        category="App"
-        technos="JavaScript · React"
-        description="Web app de conseil en vins — projet de stage."
-      />
+      {
+        projects.map((project) => (
+          <ProjectCard
+            image={project.image}
+            name={project.name}
+            category={project.category}
+            technos={project.technos}
+            description={project.description}
+            url={project.url}
+            lang={lang}
+          />
+        ))
+      }
     </div>
   </div>
 </section>
